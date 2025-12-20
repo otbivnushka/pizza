@@ -1,52 +1,93 @@
+'use client';
+
 import React from 'react';
 import { Title } from './title';
-import { FilterCheckbox } from './filter-checkbox';
 import { Input } from '../ui';
 import { RangeSlider } from './range-slider';
 import { CheckboxFilterGroup } from './checkbox-filters-group';
+import { useFilters } from '@/hooks';
 
 interface FiltersProps {
   className?: string;
 }
 
-const Filters: React.FC<FiltersProps> = ({ className }) => {
+export const Filters: React.FC<FiltersProps> = ({ className }) => {
+  const {
+    prices,
+    setPrices,
+
+    sizes,
+    toggleSize,
+
+    pizzaTypes,
+    togglePizzaType,
+
+    ingredients,
+    ingredientsLoading,
+    selectedIngredients,
+    toggleIngredient,
+  } = useFilters();
+
   return (
     <div className={className}>
       <Title text="Фильтры" size="sm" className="mb-5 font-bold" />
-      <div className="flex flex-col gap-4">
-        <FilterCheckbox text="Можно собирать" value="1" />
-        <FilterCheckbox text="Новинки" value="2" />
-      </div>
 
-      <div className="mt-5 border-y border-y-neutral-100 py-6 pb-7">
-        <p className="font-bold mb-3">Цена от и до:</p>
+      <CheckboxFilterGroup
+        title="Тип теста"
+        name="pizza-type"
+        items={[
+          { value: '1', text: 'Тонкое' },
+          { value: '2', text: 'Традиционное' },
+        ]}
+        onClickCheckbox={togglePizzaType}
+        defaultValue={[...pizzaTypes]}
+      />
+
+      <CheckboxFilterGroup
+        title="Размер пиццы"
+        name="pizza-size"
+        items={[
+          { value: '20', text: '20 см' },
+          { value: '30', text: '30 см' },
+          { value: '40', text: '40 см' },
+        ]}
+        onClickCheckbox={toggleSize}
+        defaultValue={[...sizes]}
+      />
+
+      <div className="mt-5 border-y py-6">
+        <p className="font-bold mb-3">Цена:</p>
+
         <div className="flex gap-3 mb-5">
-          <Input type="number" min={0} max={30000} placeholder="0" defaultValue={0} />
-          <Input type="number" min={100} max={30000} placeholder="30000" />
+          <Input
+            type="number"
+            value={prices.priceFrom}
+            onChange={(e) => setPrices((p) => ({ ...p, priceFrom: Number(e.target.value) }))}
+          />
+          <Input
+            type="number"
+            value={prices.priceTo}
+            onChange={(e) => setPrices((p) => ({ ...p, priceTo: Number(e.target.value) }))}
+          />
         </div>
 
-        <RangeSlider min={0} max={5000} step={10} value={[0, 5000]} />
+        <RangeSlider
+          min={0}
+          max={1000}
+          step={10}
+          value={[prices.priceFrom, prices.priceTo]}
+          onValueChange={([from, to]) => setPrices({ priceFrom: from, priceTo: to })}
+        />
       </div>
 
       <CheckboxFilterGroup
-        title="Ингриенты"
-        className="mt-5"
-        limit={4}
-        defaultItems={[
-          { text: 'Cheese sause', value: '1' },
-          { text: 'Chili sause', value: '2' },
-        ]}
-        items={[
-          { text: 'Cheese sause', value: '1' },
-          { text: 'Chili sause', value: '2' },
-          { text: 'Rot sause', value: '3' },
-          { text: 'Shit sause', value: '4' },
-          { text: 'Piss sause', value: '5' },
-          { text: 'Clean sause', value: '6' },
-        ]}
+        title="Ингредиенты"
+        name="ingredients"
+        items={ingredients}
+        loading={ingredientsLoading}
+        onClickCheckbox={toggleIngredient}
+        defaultValue={[...selectedIngredients]}
       />
     </div>
   );
 };
-
-export { Filters };
