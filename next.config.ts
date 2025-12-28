@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   reactStrictMode: false,
   images: {
-    remotePatterns: [new URL('https://media.dodostatic.net/image/**')],
+    remotePatterns: [
+      new URL('https://media.dodostatic.net/image/**'),
+      new URL('https://cdn.dodostatic.net/**'),
+    ],
   },
 };
 
