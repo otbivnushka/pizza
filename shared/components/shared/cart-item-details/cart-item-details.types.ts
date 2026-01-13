@@ -1,6 +1,6 @@
 export interface CartItemProps {
   id: number;
-  imageUrl: string;
+  image: string;
   details: string;
   name: string;
   price: number;

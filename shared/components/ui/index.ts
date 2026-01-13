@@ -29,3 +29,5 @@ export {
   DrawerTitle,
   DrawerDescription,
 } from './drawer';
+
+export { Textarea } from './textarea';

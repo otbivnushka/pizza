@@ -3,17 +3,19 @@ import { cn } from '@/shared/lib/utils';
 import { Container } from './container';
 import Image from 'next/image';
 import { Button } from '../ui';
-import { ArrowRight, ShoppingCart, User } from 'lucide-react';
+import { User } from 'lucide-react';
 import Link from 'next/link';
 import { CartButton, SearchInput } from '.';
 
 interface Props {
+  hasSearch?: boolean;
+  hasCart?: boolean;
   className?: string;
 }
 
-const Header: React.FC<Props> = ({ className }) => {
+const Header: React.FC<Props> = ({ hasSearch = true, hasCart = true, className }) => {
   return (
-    <header className={cn('border border-b', className)}>
+    <header className={cn('border-b', className)}>
       <Container className="flex items-center justify-between py-8">
         <Link href="/">
           <div className="flex items-center gap-4">
@@ -25,10 +27,11 @@ const Header: React.FC<Props> = ({ className }) => {
           </div>
         </Link>
 
-        <div className="mx-10 flex-1">
-          <SearchInput />
-        </div>
-
+        {hasSearch && (
+          <div className="mx-10 flex-1">
+            <SearchInput />
+          </div>
+        )}
         {/* Правая часть */}
         <div className="flex items-center gap-3">
           <Button variant="outline" className="flex items-center gap-1">
@@ -36,9 +39,11 @@ const Header: React.FC<Props> = ({ className }) => {
             Войти
           </Button>
 
-          <div>
-            <CartButton />
-          </div>
+          {hasCart && (
+            <div>
+              <CartButton />
+            </div>
+          )}
         </div>
       </Container>
     </header>

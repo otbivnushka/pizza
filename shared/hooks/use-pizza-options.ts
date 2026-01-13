@@ -10,6 +10,7 @@ interface PizzaOptions {
   type: PizzaType;
   selectedIngredients: Set<number>;
   availableSizes: Variant[];
+  currentItemId?: number;
   setSize: (size: PizzaSize) => void;
   setType: (type: PizzaType) => void;
   addIngredient: (id: number) => void;
@@ -23,6 +24,8 @@ export const usePizzaOpitions = (items: ProductItem[]): PizzaOptions => {
 
   const availableSizes = getAvailablePizzaSizes(items, type);
 
+  const currentItemId = items.find((item) => item.pizzaType === type && item.size === size)?.id;
+
   useEffect(() => {
     const isAvailableSize = availableSizes.find(
       (item) => Number(item.value) === size && !item.disabled
@@ -33,5 +36,14 @@ export const usePizzaOpitions = (items: ProductItem[]): PizzaOptions => {
     }
   }, [type]);
 
-  return { size, type, selectedIngredients, availableSizes, setSize, setType, addIngredient };
+  return {
+    size,
+    type,
+    selectedIngredients,
+    availableSizes,
+    currentItemId,
+    setSize,
+    setType,
+    addIngredient,
+  };
 };

@@ -17,7 +17,7 @@ interface ChoosePizzaFormProps {
   ingredients: Ingredient[];
   items: ProductItem[];
   loading?: boolean;
-  onClickAddCart: VoidFunction;
+  onClickAddCart: (productItemId: number, ingredients: number[]) => void;
   className?: string;
 }
 
@@ -26,6 +26,7 @@ const ChoosePizzaForm: React.FC<ChoosePizzaFormProps> = ({
   image,
   ingredients,
   items,
+  loading,
   onClickAddCart,
   className,
 }) => {
@@ -34,6 +35,7 @@ const ChoosePizzaForm: React.FC<ChoosePizzaFormProps> = ({
     type,
     selectedIngredients,
     availableSizes: availablePizzasSizes,
+    currentItemId,
     setSize,
     setType,
     addIngredient,
@@ -47,7 +49,7 @@ const ChoosePizzaForm: React.FC<ChoosePizzaFormProps> = ({
   );
 
   const handleOnClickAddCart = () => {
-    onClickAddCart();
+    onClickAddCart(currentItemId!, Array.from(selectedIngredients));
   };
 
   return (
@@ -85,6 +87,7 @@ const ChoosePizzaForm: React.FC<ChoosePizzaFormProps> = ({
         </div>
 
         <Button
+          loading={loading}
           onClick={handleOnClickAddCart}
           className="h-[55px] px-10 text-base rounded-[18px] w-full mt-14"
         >

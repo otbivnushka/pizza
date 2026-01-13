@@ -1,4 +1,5 @@
 import { Nunito } from 'next/font/google';
+import toast, { Toaster } from 'react-hot-toast';
 import './globals.css';
 import type { Metadata } from 'next';
 
@@ -17,7 +18,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru">
-      <body className={`${nunito.variable} antialiased`}>{children}</body>
+      <body className={`${nunito.variable} antialiased`}>
+        {children}
+        <Toaster position="bottom-right" reverseOrder={false} />
+      </body>
     </html>
   );
 }

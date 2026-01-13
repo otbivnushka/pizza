@@ -2,13 +2,14 @@ import Link from 'next/link';
 import React from 'react';
 import { Title } from './title';
 import { Plus } from 'lucide-react';
+import { Ingredient } from '@prisma/client';
 
 interface ProductCardProps {
   id: number;
   name: string;
   price: number;
   image: string;
-  ingredients: any[];
+  ingredients: Ingredient[];
   className?: string;
 }
 

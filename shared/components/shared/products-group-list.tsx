@@ -6,10 +6,12 @@ import { Title } from './title';
 import { cn } from '@/shared/lib/utils';
 import { ProductCard } from './product-card';
 import { useCategoryStore } from '@/shared/store/categoty';
+import { Product } from '@prisma/client';
+import { ProductRelations } from '@/@types/prisma';
 
 interface ProductsGroupListProps {
   title: string;
-  items: any[];
+  items: ProductRelations[];
   categoryId: number;
   className?: string;
   listClassName?: string;
@@ -41,12 +43,12 @@ const ProductsGroupList: React.FC<ProductsGroupListProps> = ({
       <div className={cn('grid grid-cols-3 gap-[50px]', listClassName)}>
         {items.map((product, i) => (
           <ProductCard
-            key={product.id + i}
+            key={product.id * i + product.name}
             id={product.id}
             name={product.name}
             image={product.image}
             ingredients={product.ingredients}
-            price={product.items[0].price}
+            price={product.items.reduce((min: number, item) => Math.min(min, item.price), Infinity)}
           />
         ))}
       </div>

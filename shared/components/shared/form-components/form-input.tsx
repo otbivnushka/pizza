@@ -1,0 +1,52 @@
+'use client';
+
+import React from 'react';
+import { useFormContext, useWatch, useFormState } from 'react-hook-form';
+import { Input } from '../../ui/input';
+import { ClearButton } from '../clear-button';
+import { ErrorText } from '../error-text';
+import { RequiredSymbol } from '../required-symbol';
+
+interface Props extends React.InputHTMLAttributes<HTMLInputElement> {
+  name: string;
+  label?: string;
+  required?: boolean;
+  className?: string;
+}
+
+export const FormInput: React.FC<Props> = ({ className, name, label, required, ...props }) => {
+  const { register, control, setValue } = useFormContext();
+
+  // подписка на value
+  const value = useWatch({ control, name });
+
+  // подписка ТОЛЬКО на ошибки этого поля
+  const { errors } = useFormState({ control, name });
+  const errorText = value ? (errors?.[name]?.message as string | undefined) : '';
+
+  const onClickClear = () => {
+    setValue(name, '', {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
+  };
+
+  return (
+    <div className={className}>
+      {label && (
+        <p className="font-medium mb-2">
+          {label} {required && <RequiredSymbol />}
+        </p>
+      )}
+
+      <div className="relative">
+        <Input {...register(name)} {...props} className="h-12 text-md" />
+
+        {!!value && <ClearButton onClick={onClickClear} />}
+      </div>
+
+      {errorText && <ErrorText text={errorText} className="mt-2" />}
+    </div>
+  );
+};
