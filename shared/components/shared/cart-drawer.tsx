@@ -50,10 +50,10 @@ const CartDrawer: React.FC<React.PropsWithChildren> = ({ children }) => {
             />
             <Title text="В корзине нет товаров" size="md" className="mb-4" />
             <SheetClose>
-              <Button className="h-[55px] px-10 text-base rounded-[18px] w-full">
+              <div className="flex items-center justify-center bg-primary text-primary-foreground hover:bg-primary/90 h-[55px] px-10 text-base rounded-[18px] w-full">
                 <ArrowLeft className="w-5 mr-2" />
                 Выбрать пиццу
-              </Button>
+              </div>
             </SheetClose>
           </div>
         )}

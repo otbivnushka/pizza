@@ -9,12 +9,18 @@ const VAT = 15;
 const DELIVERY_PRICE = 100;
 
 interface CheckoutSidebarProps {
+  submitting?: boolean;
   totalAmount: number;
   loading?: boolean;
   className?: string;
 }
 
-const CheckoutSidebar: React.FC<CheckoutSidebarProps> = ({ totalAmount, className, loading }) => {
+const CheckoutSidebar: React.FC<CheckoutSidebarProps> = ({
+  submitting,
+  totalAmount,
+  className,
+  loading,
+}) => {
   const vatPrice = (totalAmount * VAT) / 100;
   const totalPrice = totalAmount + DELIVERY_PRICE + vatPrice;
 
@@ -58,7 +64,11 @@ const CheckoutSidebar: React.FC<CheckoutSidebarProps> = ({ totalAmount, classNam
           value={loading ? <Skeleton className="h-7 w-16" /> : `${DELIVERY_PRICE} P`}
         />
 
-        <Button type="submit" className="w-full h-14 rounded-2xl mt-6 text-base font-bold">
+        <Button
+          loading={submitting}
+          type="submit"
+          className="w-full h-14 rounded-2xl mt-6 text-base font-bold"
+        >
           Перейти к оплате
           <ArrowRight className="w-5 ml-2" />
         </Button>

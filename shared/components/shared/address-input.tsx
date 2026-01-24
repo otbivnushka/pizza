@@ -1,7 +1,11 @@
 'use client';
 
-import { AddressSuggestions } from 'react-dadata';
+import dynamic from 'next/dynamic';
 import 'react-dadata/dist/react-dadata.css';
+
+const AddressSuggestions = dynamic(() => import('react-dadata').then((m) => m.AddressSuggestions), {
+  ssr: false,
+});
 
 interface AddressInputProps {
   onChange?: (value?: string) => void;

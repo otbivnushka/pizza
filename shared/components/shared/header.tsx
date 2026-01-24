@@ -1,11 +1,16 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
 import { cn } from '@/shared/lib/utils';
 import { Container } from './container';
 import Image from 'next/image';
 import { Button } from '../ui';
 import { User } from 'lucide-react';
 import Link from 'next/link';
-import { CartButton, SearchInput } from '.';
+import { AuthModal, CartButton, ProfileButton, SearchInput } from '.';
+import { useSearchParams } from 'next/navigation';
+import toast from 'react-hot-toast';
+import { useSession, signIn } from 'next-auth/react';
 
 interface Props {
   hasSearch?: boolean;
@@ -14,6 +19,23 @@ interface Props {
 }
 
 const Header: React.FC<Props> = ({ hasSearch = true, hasCart = true, className }) => {
+  const searchParams = useSearchParams();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (searchParams.has('paid')) {
+      setTimeout(() => {
+        toast.success('Оплата прошла успешно');
+      }, 500);
+    }
+
+    if (searchParams.has('verified')) {
+      setTimeout(() => {
+        toast.success('Подтверждение прошло успешно');
+      }, 500);
+    }
+  }, []);
+
   return (
     <header className={cn('border-b', className)}>
       <Container className="flex items-center justify-between py-8">
@@ -32,12 +54,10 @@ const Header: React.FC<Props> = ({ hasSearch = true, hasCart = true, className }
             <SearchInput />
           </div>
         )}
-        {/* Правая часть */}
+
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="flex items-center gap-1">
-            <User size={16} />
-            Войти
-          </Button>
+          <AuthModal open={open} onClose={() => setOpen(false)} />
+          <ProfileButton onClickSignIn={() => setOpen(true)} />
 
           {hasCart && (
             <div>

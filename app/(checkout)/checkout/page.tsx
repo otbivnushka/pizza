@@ -16,26 +16,66 @@ import {
   checkoutFormSchema,
   CheckoutFormValues,
 } from '@/shared/components/shared/checkout-components/checkout-form-schema';
+import { createOrder } from '@/app/api/actions';
+import toast from 'react-hot-toast';
+import { useEffect, useState } from 'react';
+import { useSession } from 'next-auth/react';
+import { Api } from '@/shared/services/api-client';
 
 export default function CheckoutPage() {
   const { totalAmount, items, updateItemQuantity, removeCartItem, loading } = useCart();
+  const [submitting, setSubmitting] = useState(false);
+  const { data: session } = useSession();
 
   const form = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutFormSchema),
     mode: 'onChange',
     reValidateMode: 'onChange',
     defaultValues: {
-      email: '',
-      firstName: '',
-      lastName: '',
-      phone: '',
-      address: '',
+      email: 'Ax5mZ@example.com',
+      firstName: session?.user.name ?? '',
+      lastName: 'smith',
+      phone: '1234567890',
+      address: 'address',
       comment: '',
     },
   });
 
-  const onSubmit = (data: CheckoutFormValues) => {
-    console.log(data);
+  useEffect(() => {
+    async function fetchUserInfo() {
+      const data = await Api.auth.getMe();
+      const [firstName, lastName] = data.fullName.split(' ');
+
+      form.setValue('firstName', firstName);
+      form.setValue('lastName', lastName);
+      form.setValue('email', data.email);
+    }
+
+    if (session) {
+      fetchUserInfo();
+    }
+  }, [session]);
+
+  const onSubmit = async (data: CheckoutFormValues) => {
+    try {
+      setSubmitting(true);
+      const url = await createOrder(data);
+
+      toast.success('Заказ успешно создан', {
+        icon: '🎉',
+      });
+
+      if (url) {
+        location.href = url;
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error('Произошла ошибка', {
+        icon: '🚨',
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const onClickCountButton = (id: number, quantity: number, type: 'plus' | 'minus') => {
@@ -62,7 +102,7 @@ export default function CheckoutPage() {
               <CheckoutAddressForm />
             </div>
 
-            <CheckoutSidebar totalAmount={totalAmount} loading={loading} />
+            <CheckoutSidebar submitting={submitting} totalAmount={totalAmount} loading={loading} />
           </div>
         </form>
       </FormProvider>

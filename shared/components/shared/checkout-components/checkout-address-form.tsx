@@ -23,7 +23,7 @@ const CheckoutAddressForm: React.FC<CheckoutAddressFormProps> = ({ className }) 
             </>
           )}
         />
-        <AddressInput />
+
         <FormTextarea name="comment" rows={5} placeholder="Комментарии" className="text-base" />
       </div>
     </WhiteBlock>
