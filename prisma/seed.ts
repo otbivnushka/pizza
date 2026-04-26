@@ -39,14 +39,14 @@ async function up() {
       {
         fullName: 'User',
         email: 'user@ya.ru',
-        password: hashSync('123', 10),
+        password: hashSync('1234', 10),
         role: 'USER',
         verified: new Date(),
       },
       {
         fullName: 'admin',
         email: 'admin@ya.ru',
-        password: hashSync('123', 10),
+        password: hashSync('1234', 10),
         role: 'ADMIN',
         verified: new Date(),
       },

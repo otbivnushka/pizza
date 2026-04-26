@@ -6,7 +6,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   try {
     const id = Number((await params).id);
     const data = (await req.json()) as { quantity: number };
-    const token = req.cookies.get('cartToken')?.value || '11111';
+    const token = req.cookies.get('cartToken')?.value;
 
     if (!token) {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
@@ -42,7 +42,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: number }> }) {
   try {
     const id = Number((await params).id);
-    const token = req.cookies.get('cartToken')?.value || '11111';
+    const token = req.cookies.get('cartToken')?.value;
 
     if (!token) {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });

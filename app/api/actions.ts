@@ -14,7 +14,7 @@ import { VerificationUserTemplate } from '@/shared/components/shared';
 export async function createOrder(data: CheckoutFormValues) {
   try {
     const cookieStore = cookies();
-    const cartToken = '11111'; //(await cookieStore).get('cartToken')?.value;
+    const cartToken = (await cookieStore).get('cartToken')?.value;
     if (!cartToken) {
       throw new Error('Cart token not found');
     }
